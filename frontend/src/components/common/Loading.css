@@ -1,0 +1,114 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: #101010;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-logo {
+  width: 190px;
+  height: 110px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.bee-animation {
+  position: relative;
+  width: 220px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.infinity-track {
+  width: 180px;
+  height: 75px;
+  border: 3px solid #e5af10;
+  border-radius: 50%;
+  transform: rotate(-30deg) scaleX(0.65);
+  position: absolute;
+  opacity: 0.8;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.flying-bee {
+  position: absolute;
+  font-size: 30px;
+  offset-path: path(
+    "M 0 35 C 45 -15 90 -15 110 35 C 130 85 175 85 220 35 C 175 -15 130 -15 110 35 C 90 85 45 85 0 35"
+  );
+  animation: beeFly 3s linear infinite;
+}
+
+@keyframes beeFly {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.bee-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #e5af10;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #e5af10;
+}
+
+.dot-one {
+  top: 8px;
+  left: 35px;
+  animation: dotPulse 1.5s infinite alternate;
+}
+
+.dot-two {
+  bottom: 8px;
+  right: 35px;
+  animation: dotPulse 1.5s infinite alternate-reverse;
+}
+
+@keyframes dotPulse {
+  from {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+.loading-text {
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+  animation: textPulse 1.5s infinite alternate;
+}
+
+@keyframes textPulse {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
